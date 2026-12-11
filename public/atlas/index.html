@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
-<title>Atlas Checklist · PoE2 0.5.5</title>
+<title>Atlas Progression Checklist · PoE2 1.0</title>
 <style>
   :root {
     --bg: #0d0d0f;
@@ -96,6 +96,9 @@
     border-left: 3px solid var(--accent); background: #1b1a17;
     font-size: .88rem; color: #cfcac0; border-radius: 0 6px 6px 0;
   }
+  ul.bul { list-style: disc; margin: 0 14px 12px; padding: 0 0 0 20px; color: #cfcac0; font-size: .9rem; }
+  ul.bul li { border-top: none; padding: 2px 0; }
+  ul.bul li::marker { color: var(--accent); }
   .tools { display: flex; gap: 8px; justify-content: flex-end; margin: -4px 0 12px; }
   .done-banner {
     display: none; text-align: center; padding: 18px; margin-bottom: 14px;
@@ -109,10 +112,9 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Atlas Progression Checklist</h1>
-    <p>Path of Exile 2 · 0.5.5 Forbidden Rites · from Fubgun's
-      <a href="https://www.youtube.com/watch?v=uMHfOL8sT6I" target="_blank" rel="noopener">atlas guide</a>
-      · <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats" target="_blank" rel="noopener">his atlas trees</a></p>
+    <h1>Atlas Progression Checklist · PoE2 1.0</h1>
+    <p>Path of Exile 2 · 1.0 · from Fubgun's
+      <a href="https://www.youtube.com/watch?v=GahO1wpslg8" target="_blank" rel="noopener">1.0 atlas guide</a></p>
   </header>
 
   <div class="sticky">
@@ -129,13 +131,15 @@
     <button type="button" id="collapse">Collapse done</button>
   </div>
 
-  <div class="done-banner">Full Atlas unlocked and every point placed. Welcome to the endgame.</div>
+  <div class="done-banner">Full Atlas done. Welcome to the endgame.</div>
 
   <div id="list"></div>
 
   <footer>
     Ticks are saved in this browser only. Each of you has your own Atlas, so use your own device.
-    Some names are spelled as heard in the video's auto-transcript and may differ slightly in game.
+    Names are spelled as heard in the video's auto-transcript and may differ in game.
+    On the Arbiter of Divinity, the video says both "once" and "twice", but it states the second kill is no longer needed in 1.0.
+    The level 57 advice is from ARPG Explained's <a href="https://www.youtube.com/watch?v=7WVCiOPwc5Q" target="_blank" rel="noopener">XP penalty video</a>.
   </footer>
 </div>
 
@@ -144,110 +148,135 @@ const PHASES = [
   {
     title: "Before you enter maps",
     goal: "Set yourself up so you skip the low tiers fast.",
+    tip: "Conqueror's Atlas faction: join Azemite. Its faction bonus is 20% increased rarity, which is very strong early on. Fubgun calls it the objectively correct choice over Maraketh and Karui. (Name as heard in the video.)",
     items: [
-      ["reforge-bench", "Unlock the Reforging Bench", "Comes from the Act 3 quest. Reforge 3 waystones of the same tier into 1 waystone one tier higher."],
-      ["ilvl-research", "Look up the item level you need for your key bases", "Search PoEDB or PoE Wiki for your class's best bases (e.g. bows → Obliterator) and note which waystone tier drops them. Weapons are usually the biggest upgrade, so rush to that tier."],
-      ["buy-starting", "Buy your first waystones", "Pick up spare tier 1s, and buy tiers from Zana and Doryani."]
+      ["reforge-bench", "Unlock the Reforging Bench", "It comes from the Molten Vault in Act III. It reforges 3 waystones of one tier into 1 waystone of the next tier."],
+      ["keep-campaign-maps", "Keep the waystones that drop in Acts V and VI", "You will enter the endgame with a few already. Forge them up instead of running them as they are."],
+      ["level-57", "Be level 57 before your first map", "Tier 1 maps are area level 65. At 55 you lose almost half your XP. At 57 you lose only about 10%. (ARPG Explained, XP penalty video.)"],
+      ["faction", "Conqueror's Atlas: join the Azemite faction", "Pick Azemite: 20% increased rarity. Don't pick Maraketh or Karui."]
     ]
   },
   {
-    title: "Jump-start your waystone tiers",
-    goal: "Get to the highest tier your build can clear at a comfortable pace, quickly.",
-    tip: "Doryani sells waystones one tier below your highest completed tier, and his stock refreshes every time you level up. Buy from him after every level-up.",
+    title: "Start at a higher tier",
+    goal: "A higher tier gives more XP, higher item level drops and a faster climb.",
+    bullets: [
+      "Doryani sells waystones one tier below your highest completed tier.",
+      "His stock refreshes every time you level up. From 65 to 80 you level up constantly, so check him often.",
+      "Rush to tier 15 only if your build is strong. If your build is on the weaker side, don't worry about it."
+    ],
     items: [
-      ["three-to-one-t3", "Reforge 3-to-1 straight away, to at least tier 3", "You'll have plenty of tier 1s at the start and the gold cost is small."],
-      ["doryani-buy", "Buy from Doryani after each level-up", "His stock refreshes on level-up, so don't wait. Once your highest completion is T15, he sells T14s."],
-      ["doryani-forge", "Combine Doryani + the bench", "Buy a stack of T2/T3 from Doryani, then forge them up to T4/T5 to jump ahead."],
-      ["gear-tier", "Check your clear speed before going higher", "Only push tiers if your build handles them. If maps take 50–80% longer, it isn't worth it: drop a tier and spend time here upgrading your gear first.", "gear"]
+      ["forge-t2", "Reforge your campaign waystones up to tier 2 or higher", "Use the Reforging Bench, 3 for 1."],
+      ["doryani-stack", "Buy a stack of tier 1s from Doryani and forge them up", "With spare gold you can go straight to tier 3."],
+      ["doryani-relevel", "Check Doryani again after each level-up", "Once your highest completion is T15, he sells T14s for good."],
+      ["buy-high", "Optional: buy one high-tier waystone for a few Exalts", "Completing it jumps you many tiers at once, and Doryani then sells one tier below it."],
+      ["gear-tier", "Check your clear speed before going higher", "Only push tiers if your build can handle them. If it struggles, stay at this tier and spend time here upgrading your gear first.", "gear"]
     ]
   },
   {
     title: "Climb tiers with powerful map bosses",
     goal: "A waystone only drops at +1 tier from a map with a powerful map boss.",
-    tip: "The reforging bench is the only other way to go up a tier. Normal maps don't upgrade your tier, so don't waste your highest waystone on them.",
+    tip: "A normal map can't drop a higher tier: a tier 2 waystone in a plain map never gives you a tier 3. Forging 3-to-1 up to tier 3 first means your first powerful map boss already gives you tier 4.",
     items: [
-      ["boss-nodes", "Spot the powerful-map-boss nodes on your Atlas", "These are the only maps that give you a +1 tier waystone."],
-      ["save-highest", "Save your highest waystone for a boss node", "Example: two T9s and one T10. Use the T9s to path to a powerful boss map, then use the T10 there to get a T11. Drops aren't guaranteed early on, so protect your best waystone."],
-      ["repeat-climb", "Keep repeating this until you're at your target tier", "Your target is the item-level breakpoint you noted earlier, or the highest tier you can clear comfortably."],
-      ["gear-target", "You've reached your gear tier. Farm here and upgrade your gear", "You're now dropping the item level you were rushing for. Stay here, gear up (weapon first) and only move on once the next tiers feel comfortable.", "gear"]
+      ["boss-nodes", "Spot the powerful-map-boss maps on your Atlas", "These are the only maps that give you a +1 tier waystone, and only once you kill the boss."],
+      ["save-highest", "Always use your highest-tier waystone on a powerful map boss", "Use your lower waystones on the plain maps along the way."],
+      ["gear-target", "Build struggling at this tier? Stay here and upgrade your gear", "Rushing to tier 15 only pays if your build can handle it. If it can't, farm this tier and gear up before climbing again.", "gear"]
     ]
   },
   {
-    title: "Run maps for speed, not loot",
-    goal: "Your aim is every Atlas point, as fast as possible. Don't juice maps yet.",
+    title: "Craft your maps",
+    goal: "Crafted maps drop more loot and give more XP.",
+    bullets: [
+      "Every map has an implicit modifier: item rarity, pack size, waystone drop chance, monster effectiveness or more rare monsters.",
+      "5 modifiers gives you 2 revives. 6 modifiers gives you 0, so one death loses the whole map.",
+      "Don't use Vaal Orbs on league start. They can make a map far too hard for a weak character."
+    ],
     items: [
-      ["alch-rule", "Only alch red-tier maps when you need sustain", "If you already have plenty of T13–T15s, run them as magic (Transmute + Augment)."],
-      ["boss-rush", "Boss-rush every map", "Go to the tower, kill the boss, move on. Don't full clear, juice or slot tablets. Without your Atlas points the extra loot is tiny."],
-      ["sustain-check", "If you start running out of high-tier waystones, go back to alching", "Re-check this whenever your stack gets low."]
+      ["craft-white", "Tier 1–5: Transmute + Augment", ""],
+      ["craft-alch", "Tier 6 and up (yellow and red): always Alchemy", "Fubgun alchs every map from tier 6 onward."],
+      ["craft-exalt", "Tier 13–15: Alchemy + Exalt, up to 5 modifiers", "Save your Exalts until here. They lose value fast, but you want them to count."],
+      ["gear-6mod", "Only go to 6 modifiers once your gear is better", "Until then, a single death costs you the map.", "gear"]
     ]
   },
   {
     title: "Main questline: Arbiter of Ash",
-    goal: "Head straight to the fortress.",
+    goal: "You start in the middle, at the Ziggurat Refuge. The game points you the right way.",
+    bullets: [
+      "On the way, pick the route with the most powerful map bosses so your tier keeps climbing.",
+      "The Enigma Chambers need a red-tier waystone. He thinks it is tier 11 or 13.",
+      "These pinnacle bosses have unlimited tries, so dying is fine."
+    ],
     items: [
-      ["precursor-tower", "Rush the first Precursor Tower", "This reveals the whole fortress."],
-      ["fortress-middle", "Rush to the middle of the fortress", ""],
-      ["enigma-west", "Clear the Western Enigma chamber", "Rush to the end of the west side."],
-      ["enigma-east", "Clear the Eastern Enigma chamber", "Rush to the end of the east side. You now have the last two stones."],
+      ["first-tower", "Go to the first tower", "A short cinematic reveals the whole fortress."],
+      ["ancient-gateway", "Go to the Ancient Gateway (the main entrance)", ""],
+      ["burning-monolith", "Go to the Burning Monolith in the middle", "This gives you the quest for the two gateways."],
+      ["western-gateway", "Reach the Western Gateway", ""],
+      ["western-enigma", "Clear the Western Enigma Chamber", ""],
+      ["eastern-gateway", "Reach the Eastern Gateway", ""],
+      ["eastern-enigma", "Clear the Eastern Enigma Chamber", ""],
       ["gear-ash", "Gear check before Arbiter of Ash", "If the bosses on the way felt slow or dangerous, farm your comfortable tier a little longer and upgrade first.", "gear"],
-      ["arbiter-ash", "Kill the Arbiter of Ash", "This unlocks the next area."]
+      ["arbiter-ash", "Kill the Arbiter of Ash at the Burning Monolith", "This unlocks the last area in the middle."]
     ]
   },
   {
-    title: "Main questline: Arbiter of Divinity ×2",
-    goal: "New in 0.5.5: you only need to kill it twice to unlock the full Atlas.",
-    tip: "The Major and Patriarch encounters are usually right next to each other. If you can see one on the Atlas, the other is normally in range.",
+    title: "Main questline: Arbiter of Divinity",
+    goal: "The final boss of the endgame story questline.",
     items: [
-      ["origin-tower", "Rush the middle Origin Tower", "This gives you the next quest."],
-      ["major-1", "Complete 1 Major encounter (inside the fortress)", "Called the \"Major call\" in the video."],
-      ["patriarch-1", "Complete 1 Patriarch encounter (inside the fortress)", "Called the \"Patriarch call\" in the video."],
-      ["divinity-1", "Kill the Arbiter of Divinity (first kill)", "Completes the first of the areas in this section."],
-      ["major-2", "Outside the fortress: complete 1 Major encounter", "Look outside the fortress walls. It's usually paired with a Patriarch."],
-      ["patriarch-2", "Outside the fortress: complete 1 Patriarch encounter", ""],
-      ["gear-divinity", "Gear check before the fully powered Arbiter", "This second fight is a lot harder. Upgrade weapon/defences if your first kill was close.", "gear"],
-      ["divinity-2", "Kill the fully powered Arbiter of Divinity (second kill)", "Your full Atlas is now unlocked."]
+      ["patriarch", "Complete the Patriarch's Call (left)", ""],
+      ["matriarch", "Complete the Matriarch's Call (right)", ""],
+      ["gear-divinity", "Gear check before the Arbiter of Divinity", "Upgrade your weapon and defences if the Arbiter of Ash fight was close.", "gear"],
+      ["divinity", "Kill the Arbiter of Divinity", "Unlimited revives. In 1.0 you no longer need to kill it twice."]
+    ]
+  },
+  {
+    title: "Remaining Atlas points",
+    goal: "New in 1.0: the last points come from plain maps.",
+    items: [
+      ["fortress-maps", "Run maps inside the fortress until your Atlas points are maxed", "Each map gives about 3 Atlas points. 1.0 has fewer Atlas points overall."],
+      ["all-points", "Every Atlas point allocated on your main tree", "Now move on to league mechanics."]
+    ]
+  },
+  {
+    title: "League mechanics",
+    goal: "Do these after the main Atlas. The main Atlas gives the most value.",
+    bullets: [
+      "Good early: Abyss, Ritual and Expedition. Expedition is more complicated.",
+      "Middle: Breach. You need to know it to get the most out of it.",
+      "Not early: Delirium is hard for most people. Skip Temple unless you know what you're doing.",
+      "Fubgun usually does Abyss on day one.",
+      "New in 1.0: you can teleport straight to a mechanic's area from the start, for example the Withered Willow for Delirium."
+    ],
+    items: [
+      ["mech-pick", "Pick your league mechanics", ""],
+      ["mech-start", "Do each mechanic once in a map to start its questline", "The questline then shows where its area is on the Atlas."],
+      ["mech-finish", "Teleport to each mechanic's area and finish its questline", "Repeat for every mechanic you picked."]
     ]
   },
   {
     title: "Masters' questlines",
-    goal: "Each one tells you exactly what to do. Here's the short version.",
+    goal: "Do these last, on the way. Do the main questline and league mechanics first.",
+    bullets: [
+      "Masters give free bonuses to every map, but they take the longest and matter the least.",
+      "The quest panel on the right tells you exactly what to do.",
+      "Names are as heard in the video's auto-captions and may be spelled differently in game."
+    ],
     items: [
-      ["doryani-unlock", "Doryani: complete a Corrupted Nexus", "Unlocks Doryani."],
-      ["doryani-finish", "Doryani: complete 3 Corrupted Nexus + kill the Mired Fury", "The Mired Fury boss spawns there too. Finishes Doryani."],
-      ["chayula-unlock", "Chayula: complete an Anomaly map (e.g. Jade Isle)", "Unlocks Chayula."],
-      ["chayula-finish", "Chayula: complete the 4 Anomaly maps he lists", ""],
-      ["hilda", "Hilda: talk to her near the start of the Atlas, then hunt the 3 bosses she reveals", "Spelled as heard in the video. Unlocks all her points."]
-    ]
-  },
-  {
-    title: "League-mechanic questlines",
-    goal: "Do each mechanic once in any map. That reveals where its questline is on the Atlas.",
-    items: [
-      ["mech-find", "Run each mechanic once in a map", "E.g. finding an Abyss reveals the Abyss questline location."],
-      ["mech-complete", "Go to each revealed area and complete its maps", "Repeat for every mechanic until all their Atlas points are unlocked."]
-    ]
-  },
-  {
-    title: "Atlas tree: trap nodes",
-    goal: "Path around these while you fill the tree. Tick each one once you've planned your path around it.",
-    items: [
-      ["avoid-mantrap", "Man Trap (Essence)", "10% chance for Essence monsters to be Rogue Exiles. Still buggy: exiles spawn outside the Essence and you have to walk back. Doesn't help.", "avoid"],
-      ["avoid-fittest", "Survival of the Fittest, if you'll farm Abyss", "Merges extra rares into one stronger rare. Abyss gives one omen per rare, so this means fewer omens. Fine for other strategies.", "avoid"],
-      ["avoid-hive", "Breach node with a chance for high-seeded Hives", "10% chance on completing a Breach. Hives are a waste of time unless you're farming them on purpose.", "avoid"],
-      ["optional-gold", "Optional: skip the small increased-gold-found nodes", "Might slightly reduce raw currency drops, but nobody knows for sure. Taking them or not is up to you; you can still reach every point either way."]
+      ["hilda", "Hilda: do her first if her 3 markers are near your start", "She is usually right near the start. Kill the 3 bosses she marks. Her rare-monster bonus is nice early."],
+      ["nexus-early", "Einhar: get 2 or 3 points early", "His questline is the Corrupted Nexus one."],
+      ["nexus-finish", "Einhar: complete 3 Corrupted Nexuses + kill the Imbued Fury", "The Imbued Fury is one of the Nexus bosses. Finding 3 Nexuses takes a while, so don't rush it."],
+      ["anomaly", "Kirac: complete the 4 Anomaly maps he lists", "For example Jade Island. He tracks them on your map, but they are scattered across the Atlas."]
     ]
   },
   {
     title: "Endgame reached",
     goal: "",
     items: [
-      ["all-points", "Every Atlas point allocated on your main tree", "Now start juicing: rare maps, tablets and the league mechanics you picked."],
+      ["juice", "Start juicing your maps", "Your masters' map bonuses now add up. Vaal Orbs on maps are a late-game juice: use them only once your character is strong."],
       ["gear-endgame", "Final gear pass before juicing", "Juiced maps hit harder. Re-check resistances, defences and your weapon before turning everything up.", "gear"]
     ]
   }
 ];
 
-const KEY = "poe2-atlas-checklist-v1";
+const KEY = "poe2-atlas-checklist-1.0";
 const OPEN_KEY = KEY + "-open";
 let state = {};
 let openState = {};
@@ -268,7 +297,8 @@ PHASES.forEach((p, pi) => {
   let html = `<summary><span class="num">${pi + 1}</span><span class="ptitle">${esc(p.title)}</span><span class="pcount"></span></summary>`;
   if (p.goal) html += `<p class="goal">${esc(p.goal)}</p>`;
   if (p.tip) html += `<div class="tip">${esc(p.tip)}</div>`;
-  html += "<ul>";
+  if (p.bullets) html += `<ul class="bul">${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`;
+  html += "<ul class=\"checks\">";
   p.items.forEach(([id, t, d, kind]) => {
     allIds.push(id);
     html += `<li class="${kind || ""}" id="li-${id}"><label class="item"><input type="checkbox" data-id="${id}"><span><div class="t">${esc(t)}</div>${d ? `<div class="d">${esc(d)}</div>` : ""}</span></label></li>`;

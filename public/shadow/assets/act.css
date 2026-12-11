@@ -542,3 +542,25 @@ body.act-page .step .reward-tag.craft, body.act-page .step .reward-tag.quest, bo
 
 /* Added for this copy: level tag on Shadow build steps and notes */
 .act-page .shadow-lvl { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid var(--a-league-text); color: var(--a-league-text); font-size: 0.75rem; font-weight: 600; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ─── Added to this copy (levelcheck.js): header reminder + zone level ranges ── */
+.urge { flex: 1; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.urge-item {
+    padding: 3px 10px; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap;
+    background: var(--a-league-bg); color: var(--a-league-text); border: 1px solid var(--a-league-text);
+}
+/* keep the header (and its reminder) on screen while scrolling, on wide screens
+   where it is one row; the act strip and rail sit below it */
+@media (min-width: 901px) {
+    body.has-urge .site-head { position: sticky; top: 0; z-index: 101; }
+    body.has-urge .act-strip { top: var(--head-h, 51px); }
+    body.has-urge .act-side { top: calc(56px + var(--head-h, 51px)); }
+    html:has(body.has-urge) { scroll-padding-top: calc(56px + var(--head-h, 51px)); }
+}
+.act-page .zone-header .lvl-guide { display: inline-flex; gap: 6px; margin-left: 4px; }
+.lvl-guide > span {
+    font-family: var(--font-mono); font-size: 0.65625rem; font-weight: 600; line-height: 1.5;
+    padding: 0 5px; border: 1px solid currentColor; white-space: nowrap;
+}
+.lvl-guide .lg-farm { color: var(--a-loc); }
+.lvl-guide .lg-rush { color: var(--a-npc); }
