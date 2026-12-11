@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Atlas Checklist · PoE2 0.5.5</title>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --panel: #16161a;
+    --line: #2a2a30;
+    --text: #e8e6e1;
+    --muted: #8f8c86;
+    --accent: #c9a25b;
+    --done: #6fae7d;
+    --warn-bg: #2a2214;
+    --warn-line: #6b5426;
+    --avoid-bg: #2a1616;
+    --avoid-line: #6b2a2a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 80px; }
+  header h1 { font-size: 1.4rem; margin: 0 0 4px; letter-spacing: .01em; }
+  header p { margin: 0; color: var(--muted); font-size: .9rem; }
+  header a { color: var(--accent); }
+
+  .sticky {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    padding: 12px 0 10px;
+    border-bottom: 1px solid var(--line);
+    margin: 14px 0 18px;
+  }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+  .stats { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-size: .85rem; color: var(--muted); }
+  .stats button, .tools button {
+    background: none; border: 1px solid var(--line); color: var(--muted);
+    border-radius: 6px; padding: 4px 10px; font: inherit; cursor: pointer;
+  }
+  .stats button:hover, .tools button:hover { color: var(--text); border-color: var(--muted); }
+  .next { margin-top: 8px; font-size: .9rem; }
+  .next b { color: var(--accent); font-weight: 600; }
+  .next a { color: var(--text); }
+
+  details.phase {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  details.phase > summary {
+    list-style: none; cursor: pointer;
+    padding: 12px 14px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  details.phase > summary::-webkit-details-marker { display: none; }
+  .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ptitle { font-weight: 600; flex: 1; }
+  .pcount { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .phase.complete .pcount { color: var(--done); }
+  .goal { margin: 0; padding: 0 14px 10px; color: var(--muted); font-size: .9rem; }
+
+  ul { list-style: none; margin: 0; padding: 0 8px 10px; }
+  li { border-top: 1px solid var(--line); }
+  li:first-child { border-top: none; }
+  label.item {
+    display: grid; grid-template-columns: 22px 1fr; gap: 10px;
+    padding: 10px 6px; cursor: pointer; border-radius: 6px;
+  }
+  label.item:hover { background: #1c1c21; }
+  label.item input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--done); cursor: pointer; }
+  .t { font-weight: 500; }
+  .d { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+  .checked .t { color: var(--muted); text-decoration: line-through; text-decoration-color: #555; }
+  .checked .d { opacity: .6; }
+  .is-next { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+  li.gear label.item { background: var(--warn-bg); border: 1px solid var(--warn-line); margin: 6px 0; }
+  li.gear .t::before { content: "⚔ GEAR CHECK · "; color: var(--accent); font-weight: 700; font-size: .8rem; letter-spacing: .04em; }
+  li.avoid label.item { background: var(--avoid-bg); border: 1px solid var(--avoid-line); margin: 6px 0; }
+  li.avoid .t::before { content: "✕ AVOID · "; color: #d98080; font-weight: 700; font-size: .8rem; letter-spacing: .04em; }
+  li.gear, li.avoid, li.gear + li, li.avoid + li { border-top: none; }
+
+  .tip {
+    margin: 0 14px 12px; padding: 10px 12px;
+    border-left: 3px solid var(--accent); background: #1b1a17;
+    font-size: .88rem; color: #cfcac0; border-radius: 0 6px 6px 0;
+  }
+  .tools { display: flex; gap: 8px; justify-content: flex-end; margin: -4px 0 12px; }
+  .done-banner {
+    display: none; text-align: center; padding: 18px; margin-bottom: 14px;
+    border: 1px solid var(--done); border-radius: 10px; color: var(--done); font-weight: 600;
+  }
+  .all-done .done-banner { display: block; }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 24px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Atlas Progression Checklist</h1>
+    <p>Path of Exile 2 · 0.5.5 Forbidden Rites · from Fubgun's
+      <a href="https://www.youtube.com/watch?v=uMHfOL8sT6I" target="_blank" rel="noopener">atlas guide</a>
+      · <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats" target="_blank" rel="noopener">his atlas trees</a></p>
+  </header>
+
+  <div class="sticky">
+    <div class="bar"><div id="bar"></div></div>
+    <div class="stats">
+      <span id="count">0 / 0</span>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div class="next" id="next"></div>
+  </div>
+
+  <div class="tools">
+    <button type="button" id="expand">Expand all</button>
+    <button type="button" id="collapse">Collapse done</button>
+  </div>
+
+  <div class="done-banner">Full Atlas unlocked and every point placed. Welcome to the endgame.</div>
+
+  <div id="list"></div>
+
+  <footer>
+    Ticks are saved in this browser only. Each of you has your own Atlas, so use your own device.
+    Some names are spelled as heard in the video's auto-transcript and may differ slightly in game.
+  </footer>
+</div>
+
+<script>
+const PHASES = [
+  {
+    title: "Before you enter maps",
+    goal: "Set yourself up so you skip the low tiers fast.",
+    items: [
+      ["reforge-bench", "Unlock the Reforging Bench", "Comes from the Act 3 quest. Reforge 3 waystones of the same tier into 1 waystone one tier higher."],
+      ["ilvl-research", "Look up the item level you need for your key bases", "Search PoEDB or PoE Wiki for your class's best bases (e.g. bows → Obliterator) and note which waystone tier drops them. Weapons are usually the biggest upgrade, so rush to that tier."],
+      ["buy-starting", "Buy your first waystones", "Pick up spare tier 1s, and buy tiers from Zana and Doryani."]
+    ]
+  },
+  {
+    title: "Jump-start your waystone tiers",
+    goal: "Get to the highest tier your build can clear at a comfortable pace, quickly.",
+    tip: "Doryani sells waystones one tier below your highest completed tier, and his stock refreshes every time you level up. Buy from him after every level-up.",
+    items: [
+      ["three-to-one-t3", "Reforge 3-to-1 straight away, to at least tier 3", "You'll have plenty of tier 1s at the start and the gold cost is small."],
+      ["doryani-buy", "Buy from Doryani after each level-up", "His stock refreshes on level-up, so don't wait. Once your highest completion is T15, he sells T14s."],
+      ["doryani-forge", "Combine Doryani + the bench", "Buy a stack of T2/T3 from Doryani, then forge them up to T4/T5 to jump ahead."],
+      ["gear-tier", "Check your clear speed before going higher", "Only push tiers if your build handles them. If maps take 50–80% longer, it isn't worth it: drop a tier and spend time here upgrading your gear first.", "gear"]
+    ]
+  },
+  {
+    title: "Climb tiers with powerful map bosses",
+    goal: "A waystone only drops at +1 tier from a map with a powerful map boss.",
+    tip: "The reforging bench is the only other way to go up a tier. Normal maps don't upgrade your tier, so don't waste your highest waystone on them.",
+    items: [
+      ["boss-nodes", "Spot the powerful-map-boss nodes on your Atlas", "These are the only maps that give you a +1 tier waystone."],
+      ["save-highest", "Save your highest waystone for a boss node", "Example: two T9s and one T10. Use the T9s to path to a powerful boss map, then use the T10 there to get a T11. Drops aren't guaranteed early on, so protect your best waystone."],
+      ["repeat-climb", "Keep repeating this until you're at your target tier", "Your target is the item-level breakpoint you noted earlier, or the highest tier you can clear comfortably."],
+      ["gear-target", "You've reached your gear tier. Farm here and upgrade your gear", "You're now dropping the item level you were rushing for. Stay here, gear up (weapon first) and only move on once the next tiers feel comfortable.", "gear"]
+    ]
+  },
+  {
+    title: "Run maps for speed, not loot",
+    goal: "Your aim is every Atlas point, as fast as possible. Don't juice maps yet.",
+    items: [
+      ["alch-rule", "Only alch red-tier maps when you need sustain", "If you already have plenty of T13–T15s, run them as magic (Transmute + Augment)."],
+      ["boss-rush", "Boss-rush every map", "Go to the tower, kill the boss, move on. Don't full clear, juice or slot tablets. Without your Atlas points the extra loot is tiny."],
+      ["sustain-check", "If you start running out of high-tier waystones, go back to alching", "Re-check this whenever your stack gets low."]
+    ]
+  },
+  {
+    title: "Main questline: Arbiter of Ash",
+    goal: "Head straight to the fortress.",
+    items: [
+      ["precursor-tower", "Rush the first Precursor Tower", "This reveals the whole fortress."],
+      ["fortress-middle", "Rush to the middle of the fortress", ""],
+      ["enigma-west", "Clear the Western Enigma chamber", "Rush to the end of the west side."],
+      ["enigma-east", "Clear the Eastern Enigma chamber", "Rush to the end of the east side. You now have the last two stones."],
+      ["gear-ash", "Gear check before Arbiter of Ash", "If the bosses on the way felt slow or dangerous, farm your comfortable tier a little longer and upgrade first.", "gear"],
+      ["arbiter-ash", "Kill the Arbiter of Ash", "This unlocks the next area."]
+    ]
+  },
+  {
+    title: "Main questline: Arbiter of Divinity ×2",
+    goal: "New in 0.5.5: you only need to kill it twice to unlock the full Atlas.",
+    tip: "The Major and Patriarch encounters are usually right next to each other. If you can see one on the Atlas, the other is normally in range.",
+    items: [
+      ["origin-tower", "Rush the middle Origin Tower", "This gives you the next quest."],
+      ["major-1", "Complete 1 Major encounter (inside the fortress)", "Called the \"Major call\" in the video."],
+      ["patriarch-1", "Complete 1 Patriarch encounter (inside the fortress)", "Called the \"Patriarch call\" in the video."],
+      ["divinity-1", "Kill the Arbiter of Divinity (first kill)", "Completes the first of the areas in this section."],
+      ["major-2", "Outside the fortress: complete 1 Major encounter", "Look outside the fortress walls. It's usually paired with a Patriarch."],
+      ["patriarch-2", "Outside the fortress: complete 1 Patriarch encounter", ""],
+      ["gear-divinity", "Gear check before the fully powered Arbiter", "This second fight is a lot harder. Upgrade weapon/defences if your first kill was close.", "gear"],
+      ["divinity-2", "Kill the fully powered Arbiter of Divinity (second kill)", "Your full Atlas is now unlocked."]
+    ]
+  },
+  {
+    title: "Masters' questlines",
+    goal: "Each one tells you exactly what to do. Here's the short version.",
+    items: [
+      ["doryani-unlock", "Doryani: complete a Corrupted Nexus", "Unlocks Doryani."],
+      ["doryani-finish", "Doryani: complete 3 Corrupted Nexus + kill the Mired Fury", "The Mired Fury boss spawns there too. Finishes Doryani."],
+      ["chayula-unlock", "Chayula: complete an Anomaly map (e.g. Jade Isle)", "Unlocks Chayula."],
+      ["chayula-finish", "Chayula: complete the 4 Anomaly maps he lists", ""],
+      ["hilda", "Hilda: talk to her near the start of the Atlas, then hunt the 3 bosses she reveals", "Spelled as heard in the video. Unlocks all her points."]
+    ]
+  },
+  {
+    title: "League-mechanic questlines",
+    goal: "Do each mechanic once in any map. That reveals where its questline is on the Atlas.",
+    items: [
+      ["mech-find", "Run each mechanic once in a map", "E.g. finding an Abyss reveals the Abyss questline location."],
+      ["mech-complete", "Go to each revealed area and complete its maps", "Repeat for every mechanic until all their Atlas points are unlocked."]
+    ]
+  },
+  {
+    title: "Atlas tree: trap nodes",
+    goal: "Path around these while you fill the tree. Tick each one once you've planned your path around it.",
+    items: [
+      ["avoid-mantrap", "Man Trap (Essence)", "10% chance for Essence monsters to be Rogue Exiles. Still buggy: exiles spawn outside the Essence and you have to walk back. Doesn't help.", "avoid"],
+      ["avoid-fittest", "Survival of the Fittest, if you'll farm Abyss", "Merges extra rares into one stronger rare. Abyss gives one omen per rare, so this means fewer omens. Fine for other strategies.", "avoid"],
+      ["avoid-hive", "Breach node with a chance for high-seeded Hives", "10% chance on completing a Breach. Hives are a waste of time unless you're farming them on purpose.", "avoid"],
+      ["optional-gold", "Optional: skip the small increased-gold-found nodes", "Might slightly reduce raw currency drops, but nobody knows for sure. Taking them or not is up to you; you can still reach every point either way."]
+    ]
+  },
+  {
+    title: "Endgame reached",
+    goal: "",
+    items: [
+      ["all-points", "Every Atlas point allocated on your main tree", "Now start juicing: rare maps, tablets and the league mechanics you picked."],
+      ["gear-endgame", "Final gear pass before juicing", "Juiced maps hit harder. Re-check resistances, defences and your weapon before turning everything up.", "gear"]
+    ]
+  }
+];
+
+const KEY = "poe2-atlas-checklist-v1";
+const OPEN_KEY = KEY + "-open";
+let state = {};
+let openState = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+try { openState = JSON.parse(localStorage.getItem(OPEN_KEY)) || {}; } catch (e) { openState = {}; }
+
+const list = document.getElementById("list");
+const allIds = [];
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+PHASES.forEach((p, pi) => {
+  const sec = document.createElement("details");
+  sec.className = "phase";
+  sec.dataset.phase = pi;
+  let html = `<summary><span class="num">${pi + 1}</span><span class="ptitle">${esc(p.title)}</span><span class="pcount"></span></summary>`;
+  if (p.goal) html += `<p class="goal">${esc(p.goal)}</p>`;
+  if (p.tip) html += `<div class="tip">${esc(p.tip)}</div>`;
+  html += "<ul>";
+  p.items.forEach(([id, t, d, kind]) => {
+    allIds.push(id);
+    html += `<li class="${kind || ""}" id="li-${id}"><label class="item"><input type="checkbox" data-id="${id}"><span><div class="t">${esc(t)}</div>${d ? `<div class="d">${esc(d)}</div>` : ""}</span></label></li>`;
+  });
+  html += "</ul>";
+  sec.innerHTML = html;
+  sec.addEventListener("toggle", () => {
+    openState[pi] = sec.open;
+    localStorage.setItem(OPEN_KEY, JSON.stringify(openState));
+  });
+  list.appendChild(sec);
+});
+
+list.addEventListener("change", e => {
+  const id = e.target.dataset.id;
+  if (!id) return;
+  if (e.target.checked) state[id] = true; else delete state[id];
+  localStorage.setItem(KEY, JSON.stringify(state));
+  render(false);
+});
+
+function render(initial) {
+  let done = 0, nextId = null;
+  document.querySelectorAll("details.phase").forEach(sec => {
+    const boxes = sec.querySelectorAll("input[type=checkbox]");
+    let pd = 0;
+    boxes.forEach(b => {
+      const on = !!state[b.dataset.id];
+      b.checked = on;
+      b.closest("li").classList.toggle("checked", on);
+      b.closest("label").classList.remove("is-next");
+      if (on) pd++; else if (!nextId) nextId = b.dataset.id;
+    });
+    done += pd;
+    sec.querySelector(".pcount").textContent = `${pd} / ${boxes.length}`;
+    const complete = pd === boxes.length;
+    sec.classList.toggle("complete", complete);
+    if (initial) {
+      const pi = sec.dataset.phase;
+      sec.open = pi in openState ? openState[pi] : !complete;
+    }
+  });
+  const total = allIds.length;
+  document.getElementById("bar").style.width = (done / total * 100) + "%";
+  document.getElementById("count").textContent = `${done} / ${total} done`;
+  document.body.classList.toggle("all-done", done === total);
+  const next = document.getElementById("next");
+  if (nextId) {
+    const li = document.getElementById("li-" + nextId);
+    li.querySelector("label").classList.add("is-next");
+    next.innerHTML = `<b>Next:</b> <a href="#li-${nextId}">${esc(li.querySelector(".t").textContent)}</a>`;
+  } else {
+    next.innerHTML = `<b>All done.</b>`;
+  }
+}
+
+document.getElementById("next").addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  const li = document.querySelector(a.getAttribute("href"));
+  const sec = li.closest("details");
+  if (sec && !sec.open) sec.open = true;
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Untick everything and start over?")) return;
+  state = {};
+  openState = {};
+  localStorage.removeItem(KEY);
+  localStorage.removeItem(OPEN_KEY);
+  render(true);
+});
+
+document.getElementById("expand").addEventListener("click", () => {
+  document.querySelectorAll("details.phase").forEach(s => s.open = true);
+});
+document.getElementById("collapse").addEventListener("click", () => {
+  document.querySelectorAll("details.phase.complete").forEach(s => s.open = false);
+});
+
+render(true);
+</script>
+</body>
+</html>
