@@ -1,0 +1,244 @@
+<!--
+  PoE2 Leveling Campaign & Endgame Guide — League guide (seasonal)
+  Copyright (c) 2026 domistae
+  Licensed under the MIT License — see LICENSE for the full text.
+  Source: https://github.com/domistae/poe2-leveling
+  Live site: https://domistae.github.io/poe2-leveling/
+
+  You are free to use, modify, and redistribute this code, including for commercial purposes.
+  You MUST preserve this notice and provide attribution to the original source.
+  See README.md for full attribution requirements.
+
+  SEASONAL PAGE: everything about the current league lives here. Rewrite it
+  for each new league (see "Season change" in CLAUDE.md).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- DRAFT: remove this line (and add the page to sitemap.xml) when it is published -->
+    <meta name="robots" content="noindex">
+    <title>PoE 2 League Guide — Conquerors of Wraeclast (1.0)</title>
+    <meta name="description" content="Path of Exile 2 league guide for the 1.0 launch league Conquerors of Wraeclast: armies, castles and sieges in the campaign and endgame. Plus a summary of every earlier league.">
+    <meta name="author" content="domistae">
+    <meta name="theme-color" content="#181410">
+    <link rel="canonical" href="https://domistae.github.io/poe2-leveling/poe2_league_guide.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PoE 2 Leveling Guide">
+    <meta property="og:title" content="PoE 2 League Guide — Conquerors of Wraeclast (1.0)">
+    <meta property="og:description" content="Conquerors of Wraeclast, the Path of Exile 2 1.0 launch league: recruit an army, build a castle and lay siege to rival strongholds.">
+    <meta property="og:url" content="https://domistae.github.io/poe2-leveling/poe2_league_guide.html">
+    <meta property="og:image" content="https://domistae.github.io/poe2-leveling/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Path of Exile 2 League Guide — Conquerors of Wraeclast (1.0)">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PoE 2 League Guide — Conquerors of Wraeclast (1.0)">
+    <meta name="twitter:description" content="Conquerors of Wraeclast, the Path of Exile 2 1.0 launch league: recruit an army, build a castle and lay siege to rival strongholds.">
+    <meta name="twitter:image" content="https://domistae.github.io/poe2-leveling/og-image.png">
+
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <script src="assets/site.js"></script>
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/checklist.css">
+    <link rel="stylesheet" href="assets/skin.css">
+    <link rel="stylesheet" href="assets/act.css">
+</head>
+<body class="act-page article-page">
+    <header class="site-head">
+        <div class="site-head-row">
+            <a href="index.html" class="brand">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 L21 12 L12 22 L3 12 Z"/><path d="M12 7 L16 12 L12 17 L8 12 Z"/></svg>
+                <span>POE2 CODEX</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="poe2_leveling_guide.html" class="site-nav-link">Leveling</a>
+                <a href="poe2_shadow_build.html" class="site-nav-link">Shadow</a>
+                <a href="poe2_endgame_guide.html" class="site-nav-link">Endgame</a>
+                <a href="poe2_league_guide.html" class="site-nav-link current" aria-current="page">League</a>
+                <a href="https://github.com/domistae/poe2-leveling" class="site-nav-link">GitHub</a>
+                <button type="button" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="icon" id="theme-icon">☾</span>
+                    <span id="theme-label">Night</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="act-top">
+        <section class="act-head">
+            <div class="act-title"><span class="league-kicker">League</span><h1>Conquerors of Wraeclast</h1><span class="act-meta">1.0 launch league · from 11 December 2026</span></div>
+        </section>
+    </div>
+
+    <main class="article">
+        <div class="note warn"><span class="label">Draft</span>This page is being written. It covers what Grinding Gear Games announced at ExileCon 2026; details may change before launch. Sections marked <strong>To write</strong> are still empty.</div>
+
+        <h2>What the league is</h2>
+        <p>
+            <strong>Conquerors of Wraeclast</strong> is the launch league of <strong>Path of Exile 2 1.0</strong>,
+            starting on <strong>11 December 2026</strong>. It adds a strategy layer on top of the game: you recruit an
+            army, build a castle and lay siege to enemy strongholds. Before each battle you place your troops, then
+            fight alongside them.
+        </p>
+        <p>1.0 also brings the final two acts of the campaign and two new classes.</p>
+
+        <h2>The league mechanic</h2>
+        <div class="article-cols">
+            <section class="article-card">
+                <h3>In the campaign <span>Acts I–VI + Interludes</span></h3>
+                <ul>
+                    <li><strong>How it starts.</strong> Mercenaries who deserted the Count ask you to help free the rest of their band.</li>
+                    <li><strong>Points of interest.</strong> More than 70 new league points of interest along the campaign.</li>
+                    <li><strong>Battles.</strong> 23 battles where your troops fight with you.</li>
+                </ul>
+            </section>
+            <section class="article-card">
+                <h3>In the endgame <span>Atlas</span></h3>
+                <ul>
+                    <li><strong>100 castles.</strong> One shared map outside the starting area of the Atlas, with factions fighting for control of the castles.</li>
+                    <li><strong>Commanders.</strong> Commanders such as Athela can run maps for you while you are away.</li>
+                    <li><strong>Rewards.</strong> Major league bosses, such as Valen, the Dread Carnifex, drop Treasury keys and a new crafting material for reforging items.</li>
+                </ul>
+            </section>
+        </div>
+
+        <h2>Strategy and rewards</h2>
+        <div class="article-todo"><strong>To write:</strong> how to approach the league at launch, what to prioritise while levelling, and which rewards are worth chasing.</div>
+
+        <h2>Changes during the league</h2>
+        <div class="article-todo"><strong>To write:</strong> hotfixes and balance changes that affect the mechanic, newest first.</div>
+
+        <!-- ╔══ PREVIOUS LEAGUES · archive, newest first ═══════════════════════
+             When a league ends, move everything the site said about it here as
+             one <details class="season" id="<key>"> (copy one below), and take it
+             off the other pages. Its banner colours and picture
+             (img/league-<key>.webp) are set per id in assets/act.css.
+             "What went core" lists what still applies after the league. -->
+        <section class="archive" aria-labelledby="previous-leagues">
+            <div class="archive-rule" aria-hidden="true"><span></span></div>
+            <h2 id="previous-leagues">Previous leagues</h2>
+            <div class="seasons">
+                <details class="season" id="forbidden-rites">
+                    <summary>
+                        <span class="season-art" aria-hidden="true"></span>
+                        <span class="season-text">
+                            <span class="season-meta">Patch 0.5.5 · event league</span>
+                            <span class="season-name">Forbidden Rites</span>
+                            <span class="season-when">4 Sep – 11 Dec 2026</span>
+                        </span>
+                    </summary>
+                    <div class="season-body">
+                        <p>
+                            An <strong>event league</strong> with its own economy and ladder, running until the 1.0 release.
+                            Its mechanic was a <strong>reworked Ritual</strong>, with a campaign half and an endgame half.
+                        </p>
+                        <div class="article-cols">
+                            <section class="article-card">
+                                <h3>In the campaign <span>Acts I–IV + Interludes</span></h3>
+                                <ul>
+                                    <li><strong>One Ritual in every area.</strong> Every campaign zone held a Ritual encounter. Unlike endgame Rituals, it rewarded <strong>levelling items</strong>: crafting currency and a batch of equipment.</li>
+                                    <li><strong>Boss Ritual clusters.</strong> <strong>Twice per Act</strong> and <strong>once per Interlude</strong>, clusters of <strong>Ritual Effigies</strong> appeared on the World Map.</li>
+                                    <li><strong>Bosses chained forward.</strong> A boss you beat was carried into the next Ritual of the cluster, so each fight stacked on the last.</li>
+                                    <li><strong>Chain payout.</strong> Finishing the series let you spend the accumulated <strong>Tribute on Unique Items</strong>.</li>
+                                    <li><strong>Aoife</strong> introduced each encounter; in a party, every player in the area had to hear her before the Ritual started.</li>
+                                </ul>
+                            </section>
+                            <section class="article-card">
+                                <h3>In the endgame <span>Atlas · Maps</span></h3>
+                                <ul>
+                                    <li><strong>Sacred Bloom</strong>, a league currency from the Ritual reward window, added the <strong>Wildwood</strong> to an endgame Map.</li>
+                                    <li><strong>The Wildwood</strong> was a fog-shrouded forest where you had limited time to follow trails of <strong>Wisps</strong>.</li>
+                                    <li><strong>Wisps empowered the map:</strong> <strong>Primal</strong> turned normal monsters magic, <strong>Vivid</strong> added modifiers to rares, <strong>Wild</strong> raised item rarity. A rare fourth, the <strong>Sacred Wisp</strong>, could also turn up.</li>
+                                    <li><strong>Stacking Ritual Tablets</strong> added an extra Altar where possible and more Wisps in the Wildwood.</li>
+                                    <li><strong>Royal Lenience</strong>, a Ritual Atlas notable, let offered Tribute <strong>Defer</strong> items at 500% more cost. Party members earned their own Tribute.</li>
+                                </ul>
+                            </section>
+                            <section class="article-card">
+                                <h3>Challenges <span>Eight event challenges</span></h3>
+                                <ul>
+                                    <li>Goals such as finishing campaign Rituals, killing named Rare monsters and reaching level 90.</li>
+                                    <li>Rewards: <strong>Locust Footprints</strong>, a <strong>Locust Swarm</strong> finisher, a <strong>Wildwood Guardian</strong> pet, a Wildwood level-up effect and a hideout statue.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <p class="season-core">
+                            <strong>What went core:</strong> nothing confirmed yet. Check the 1.0 patch notes for which
+                            Ritual changes stay.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="season" id="runes-of-aldur">
+                    <summary>
+                        <span class="season-art" aria-hidden="true"></span>
+                        <span class="season-text">
+                            <span class="season-meta">Patch 0.5 · challenge league</span>
+                            <span class="season-name">Runes of Aldur</span>
+                            <span class="season-when">29 May – 11 Dec 2026</span>
+                        </span>
+                    </summary>
+                    <div class="season-body">
+                        <p>
+                            The 0.5 challenge league, <em>Explore the Uncharted Seas</em>. <strong>Farrow</strong> taught you to
+                            work <strong>Verisium</strong>, a Kalguuran ore, through a quest in each act, and the endgame sent you
+                            across the ocean from the ruins of Kingsmarch. The old Expedition league was switched off for its duration.
+                        </p>
+                        <div class="article-cols">
+                            <section class="article-card">
+                                <h3>In the campaign <span>A Farrow unlock per act</span></h3>
+                                <ul>
+                                    <li><strong>Act I.</strong> Collect <strong>3 Runestones</strong> → <strong>Lost Catacombs</strong> → back to Clearfell: unlocks <strong>Verisium Runeforging</strong>, which adds <strong>Runic Ward</strong> to armour.</li>
+                                    <li><strong>Act II.</strong> An <strong>Ezomyte Remnant</strong> in every zone, Runestones in the Bone Pits, Keth and Deshar, and a Deshar chain (caravan to the Skull of the Titan → <strong>Runic Vault</strong>) that unlocks <strong>Runic Inscriptions</strong>.</li>
+                                    <li><strong>Act III.</strong> Runestones in the Jungle Ruins, Venom Crypts and Azak Bog open the <strong>Mystic Refuge</strong> in the Infested Barrens: <strong>Unique Verisium Runeforging</strong>. Uniques of level 55 and below gain base damage or defence plus Runic Ward, best on Kalguuran uniques.</li>
+                                    <li><strong>Act IV.</strong> No Runestones; the <strong>4 Torn Map Pieces</strong> gate the last step, <strong>Ancient Runes</strong>.</li>
+                                </ul>
+                            </section>
+                            <section class="article-card">
+                                <h3>Remnants and crafting <span>Campaign + endgame</span></h3>
+                                <ul>
+                                    <li><strong>Ezomyte Remnants</strong> held runes with empty slots. Inscribing runes raised the nearby dead, empowered to match; beat the wave and the recipe's item appeared. Larger Remnants had 6–8 slots.</li>
+                                    <li>Every finished recipe went into your <strong>Runebook</strong>. The master Remnant on the <strong>Inland Heath</strong> island could open almost any recipe at once.</li>
+                                    <li><strong>13 Runic Alloys</strong> removed a random modifier and added one only that alloy could give (Runic, Adaptive, Protective, Expansive, Swift, Cyclonic, Prismatic, Mystic, Sovereign, Celestial, Transcendent, Runebinder's, Runefather's). It counted as the item's one crafted modifier.</li>
+                                    <li>In the ocean, <strong>Remnants inside Expeditions</strong> empowered every monster down the explosive line and stacked: harder fights, better drops.</li>
+                                </ul>
+                            </section>
+                            <section class="article-card">
+                                <h3>Challenges <span>A first for PoE 2</span></h3>
+                                <ul>
+                                    <li>The first proper set of challenges in Path of Exile 2, in Standard, Hardcore and SSF variants.</li>
+                                    <li><strong>Knight of Aldur Armour Set</strong>: pieces at 2 / 4 / 6 / 8 challenges.</li>
+                                    <li><strong>Runes of Aldur Totem</strong> hideout decoration from the first challenge.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <p class="season-core">
+                            <strong>What went core in 0.5.5:</strong> Farrow, Verisium, Runic Ward, Runeforging and the
+                            <strong>Verisium Anvil</strong>, now unlocked by the Runeseeker quest in <a href="poe2_act4_guide.html">Act IV</a>,
+                            plus Dannig and <a href="poe2_endgame_guide.html#expedition">Expedition's ocean exploration</a>.
+                            The per-act unlock ladder, the campaign Remnants and the Runic Alloys stayed with the league.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <div class="footer-nav">
+            <a href="index.html">← Index</a>
+            <a href="poe2_leveling_guide.html">Leveling →</a>
+        </div>
+    </main>
+
+    <footer class="site-footer act-footer">
+        <div class="act-footer-row">
+            <span>Unofficial, fan-made. Path of Exile 2 is © Grinding Gear Games.</span>
+            <span class="act-footer-links"><a href="https://github.com/domistae/poe2-leveling/issues/new">Suggestions</a><a href="https://github.com/domistae/poe2-leveling">GitHub</a></span>
+        </div>
+    </footer>
+</body>
+</html>

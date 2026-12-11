@@ -1,0 +1,192 @@
+<!--
+  Shadow build page, added to a copy of the PoE2 Codex by domistae.
+  Original site: Copyright (c) 2026 domistae, MIT License (see LICENSE).
+  Source: https://github.com/domistae/poe2-leveling
+  Build notes summarised from Fubgun's video "Shadow is Broken, My League Start Plans for 1.0".
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Shadow Trap League Start (1.0) · PoE 2</title>
+    <meta name="theme-color" content="#181410">
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <script src="assets/site.js"></script>
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/checklist.css">
+    <link rel="stylesheet" href="assets/skin.css">
+    <link rel="stylesheet" href="assets/act.css">
+</head>
+<body class="act-page article-page">
+    <header class="site-head">
+        <div class="site-head-row">
+            <a href="index.html" class="brand">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 L21 12 L12 22 L3 12 Z"/><path d="M12 7 L16 12 L12 17 L8 12 Z"/></svg>
+                <span>POE2 CODEX</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="poe2_leveling_guide.html" class="site-nav-link">Leveling</a>
+                <a href="poe2_shadow_build.html" class="site-nav-link current" aria-current="page">Shadow</a>
+                <a href="poe2_endgame_guide.html" class="site-nav-link">Endgame</a>
+                <a href="poe2_league_guide.html" class="site-nav-link">League</a>
+                <a href="https://github.com/domistae/poe2-leveling" class="site-nav-link">GitHub</a>
+                <button type="button" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="icon" id="theme-icon">☾</span>
+                    <span id="theme-label">Night</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="act-top">
+        <section class="act-head">
+            <div class="act-title"><span class="league-kicker">Build</span><h1>Shadow: Traps League Start</h1><span class="act-meta">1.0 · Fubgun's plan · traps to level, daggers later</span></div>
+        </section>
+    </div>
+
+    <main class="article">
+        <div class="note warn"><span class="label">Pre-launch plan</span>From Fubgun's video of 10 December 2026, made before the 1.0 skills and passive tree were public. Expect changes or nerfs. A few names come from auto-captions and are marked <em>as heard</em>. His live version is on <a href="https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide" target="_blank" rel="noopener noreferrer">Mobalytics</a> · <a href="https://www.youtube.com/watch?v=B0ZDPKvdfjo" target="_blank" rel="noopener noreferrer">the video</a>.</div>
+
+        <p>
+            The Shadow steps are also written into the act pages, in the zone where each one happens, marked <strong>Shadow</strong>.
+            Tick them off there as you go: <a href="poe2_act1_guide.html">Act I</a> · <a href="poe2_act2_guide.html">Act II</a> ·
+            <a href="poe2_act3_guide.html">Act III</a> · <a href="poe2_act4_guide.html">Act IV</a>.
+            The <strong>Shadow</strong> button at the top of each act hides or shows them.
+        </p>
+
+        <h2>The plan in one line</h2>
+        <p>
+            Level with <strong>freeze + Concussive Trap</strong> until level 52, then swap to <strong>Cluster Trap</strong> (single target) with
+            <strong>Void Trap</strong> (clear). Stay on traps through early endgame boss-rushing, and move to <strong>daggers</strong> after the first pinnacle bosses.
+        </p>
+
+        <h2>Why traps over daggers to level</h2>
+        <div class="article-cols">
+            <section class="article-card">
+                <h3>Traps</h3>
+                <ul>
+                    <li><strong>One weapon.</strong> No need for a pure physical weapon.</li>
+                    <li><strong>Huge burst.</strong> Concussive Trap hits about as hard as Snipe, so campaign bosses die near instantly.</li>
+                    <li><strong>Endless traps.</strong> Shroud resets on kill and gives a trap cooldown back, so you rarely run out.</li>
+                    <li><strong>Freeze payoffs.</strong> In 1.0 a freeze can be consumed 3 times (4 with a tree node near the Shadow start).</li>
+                </ul>
+            </section>
+            <section class="article-card">
+                <h3>Daggers</h3>
+                <ul>
+                    <li>Need <strong>two</strong> pure physical daggers to scale impale or poison: hard to get while rushing the campaign.</li>
+                    <li>Better <strong>clear</strong> in the real endgame with good gear (near-permanent darkness/eclipse), so switch later.</li>
+                </ul>
+            </section>
+        </div>
+
+        <h2>Ascendancy order</h2>
+        <ol>
+            <li><strong>Expert Planning</strong> (Act II trial): +1 use on every trap and on Shroud, 30% cooldown recovery. Smoother than a pure damage node.</li>
+            <li><strong>Dart Trap</strong> (Act III trial): guaranteed poison and maim, extracts impales, takes utility supports (Living Lightning, armour break). About 600% attack damage across 5 uses.</li>
+            <li><strong>Malagar's Workshop</strong> (as heard): impales are flicked as spectral impales: AoE, bonus chaos damage, neurotoxin.</li>
+            <li><strong>Flex:</strong> <strong>Malagar's Perfection</strong> (as heard; a free trinket-like item slot that gives a second impale extraction on hit), or the <strong>Blind</strong> node (evasion + crit chance). <em>No Trace</em> if you want raw damage, but you shouldn't need it.</li>
+        </ol>
+
+        <h2>Skills by level</h2>
+        <div class="article-cols">
+            <section class="article-card">
+                <h3>Level 1–5 <span>Act I</span></h3>
+                <ul>
+                    <li><strong>Shrapnel Trap</strong>: built into every trap weapon.</li>
+                    <li><strong>Freezing Trap</strong> + <strong>Ice Bite</strong>: first skill and first support, cut in town.</li>
+                    <li><strong>Ethereal Knives</strong>: second skill, Clearfell.</li>
+                    <li><strong>Frost Bomb</strong>: from the Brambleghast in the Grelwood.</li>
+                    <li><strong>Shroud</strong>: free on the beach.</li>
+                </ul>
+            </section>
+            <section class="article-card">
+                <h3>Level 6 <span>Act I → 52</span></h3>
+                <ul>
+                    <li><strong>Concussive Trap</strong>: main damage until 52.</li>
+                    <li>Supports in order: Ice Bite (Freezing Trap) → Concentrated Effect (<em>as heard: "conquer effect"</em>) → Elemental Armament → 2nd Elemental Armament or Magnified Area.</li>
+                    <li><strong>Herald of Ice</strong> if it works with traps.</li>
+                </ul>
+            </section>
+            <section class="article-card">
+                <h3>Act II</h3>
+                <ul>
+                    <li><strong>Second Wind</strong> on Shroud (2 uses; 3 with Expert Planning).</li>
+                    <li><strong>Freezing Mark</strong>: faster freeze, 30% added cold damage vs frozen.</li>
+                    <li>First 4-link: <strong>Concussive Trap</strong>.</li>
+                    <li>Keep <strong>Frost Bomb</strong>'s level above the zone level so its exposure applies.</li>
+                </ul>
+            </section>
+            <section class="article-card">
+                <h3>Level 31 <span>Act III</span></h3>
+                <ul>
+                    <li><strong>Electrocuting Trap</strong>: 25% added lightning, makes Concussive shock. Supports: <em>"innovate"</em>, <em>"never overload"</em> (as heard), Living Lightning.</li>
+                    <li><strong>Detonate</strong> (optional): makes traps ambush from stealth for the darkness combo.</li>
+                    <li>Both are only needed if bosses aren't already dying.</li>
+                </ul>
+            </section>
+            <section class="article-card">
+                <h3>Level 52 <span>end of Act IV</span></h3>
+                <ul>
+                    <li><strong>Cluster Trap</strong> replaces Concussive Trap: single target.</li>
+                    <li><strong>Void Trap</strong>: clear (≈600% attack damage per trap, 3.2 m AoE, gives darkness).</li>
+                    <li>A curse: <strong>Vulnerability</strong>, or <strong>Despair</strong> once you have Malagar's Workshop.</li>
+                </ul>
+            </section>
+        </div>
+
+        <h2>Combos</h2>
+        <div class="article-cols">
+            <section class="article-card">
+                <h3>Clearing <span>level 1–5</span></h3>
+                <ul><li>Shroud forward → Ethereal Knives (~13 impales) → Freezing Trap (extracts them). Kills reset Shroud and traps; repeat.</li></ul>
+            </section>
+            <section class="article-card">
+                <h3>Bosses <span>level 6+</span></h3>
+                <ul><li>Shroud → Ethereal Knives → 2 Freezing Traps to freeze → Concussive Trap ×3 (×4 with the tree node). Freeze twice if your weapon is weak.</li></ul>
+            </section>
+            <section class="article-card">
+                <h3>Darkness <span>optional, level 31+</span></h3>
+                <ul><li>Build ~30 darkness with Shroud through packs (10 per Shroud, slow decay). At the boss: Shroud → freeze → Concussive ×3–4 → Detonate for +60% more damage.</li></ul>
+            </section>
+            <section class="article-card">
+                <h3>Cluster Trap <span>level 52+</span></h3>
+                <ul><li>Electrocuting Trap electrifies impales → Cluster Trap → Dart Trap / Living Lightning (or Freezing Trap) extract them. Get enough AoE for all 15 small hits to overlap.</li></ul>
+            </section>
+        </div>
+
+        <h2>Weapon upgrades <span style="font-weight:400">(the biggest damage lever)</span></h2>
+        <div class="note warning"><span class="label">Gear check</span>A good weapon versus a bad one is 2–3× your damage in the campaign. Do these on time.</div>
+        <ol>
+            <li><strong>Starter trap weapon:</strong> spend nothing on it.</li>
+            <li><strong>Level 5+ base</strong> (always drops in the Red Vale): Transmutation + Augmentation, hoping for a flat damage prefix.</li>
+            <li><strong>~Level 10 base:</strong> Transmutation + Augmentation again. Alch it only if you hold two Alchemy Orbs.</li>
+            <li><strong>Level 16 base (Act II): full investment.</strong> Alch → Exalt ×2 (6 mods) → 2 Artificer's Orbs → 2 runes (Storm = most damage, cold = better freeze).</li>
+            <li><strong>~Level 27–33:</strong> next breakpoint. After that, use any good rare that drops.</li>
+        </ol>
+        <p>The exact trap base levels weren't confirmed before 1.0. Check PoE2DB or his Mobalytics once the bases are listed.</p>
+
+        <h2>Endgame</h2>
+        <p>
+            Stay on traps for early endgame. It's mostly boss-rushing and the trap numbers are extreme.
+            Move to <strong>daggers</strong> once you've done some pinnacle bosses and have good gear; Fubgun is publishing a separate endgame guide.
+            For the Atlas itself, use our <a href="../atlas/">Atlas checklist</a> or this site's <a href="poe2_endgame_guide.html">Endgame guide</a>.
+        </p>
+
+        <div class="footer-nav">
+            <a href="poe2_leveling_guide.html">← Leveling</a>
+            <a href="poe2_act1_guide.html">Act I →</a>
+        </div>
+    </main>
+
+    <footer class="site-footer act-footer">
+        <div class="act-footer-row">
+            <span>Personal copy of <a href="https://github.com/domistae/poe2-leveling">domistae's PoE2 Codex</a> (MIT) with Shadow notes added. Not endorsed by domistae or Fubgun. Path of Exile 2 is © Grinding Gear Games.</span>
+        </div>
+    </footer>
+</body>
+</html>
